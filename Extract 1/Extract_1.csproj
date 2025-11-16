@@ -1,0 +1,147 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{15E533E4-B6C6-4D6C-ABF1-ABE9C63065D2}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Extract_1</RootNamespace>
+    <AssemblyName>Extract 1</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject>Extract_1.Program</StartupObject>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x64\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <OutputPath>bin\x64\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Antlr3.Runtime">
+      <HintPath>..\bin\x64\Debug\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="ConverterLib_x64">
+      <HintPath>..\bin\x64\Debug\ConverterLib_x64.dll</HintPath>
+    </Reference>
+    <Reference Include="SAPBusinessOneSDK, Version=1.1.0.1, Culture=neutral, PublicKeyToken=c7c3cb60e45d119f, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\Debug\SAPBusinessOneSDK.dll</HintPath>
+    </Reference>
+    <Reference Include="SAPHandler - Copy">
+      <HintPath>..\bin\x64\Debug\SAPHandler - Copy.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Setup4.b1f.cs">
+      <DependentUpon>Setup4.b1f</DependentUpon>
+    </Compile>
+    <Compile Include="Setup3.b1f.cs">
+      <DependentUpon>Setup3.b1f</DependentUpon>
+    </Compile>
+    <Compile Include="Setup2 .b1f.cs">
+      <DependentUpon>Setup2 .b1f</DependentUpon>
+    </Compile>
+    <Compile Include="Setup1.b1f.cs">
+      <DependentUpon>Setup1.b1f</DependentUpon>
+    </Compile>
+    <Compile Include="setuptables.cs" />
+    <None Include="Form1.b1f">
+      <FormCategory>UserForm</FormCategory>
+    </None>
+    <Compile Include="DataInitializer.cs" />
+    <Compile Include="extractor.cs" />
+    <Compile Include="Form1.b1f.cs">
+      <DependentUpon>Form1.b1f</DependentUpon>
+    </Compile>
+    <Compile Include="Form3.b1f.cs">
+      <DependentUpon>Form3.b1f</DependentUpon>
+    </Compile>
+    <Compile Include="Form4.b1f.cs">
+      <DependentUpon>Form4.b1f</DependentUpon>
+    </Compile>
+    <Compile Include="Form5.b1f.cs">
+      <DependentUpon>Form5.b1f</DependentUpon>
+    </Compile>
+    <Compile Include="most5lscst.cs" />
+    <Compile Include="most5lscs.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Menu.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <None Include="Form3.b1f">
+      <FormCategory>UserForm</FormCategory>
+    </None>
+    <None Include="Form4.b1f">
+      <FormCategory>UserForm</FormCategory>
+    </None>
+    <None Include="Form5.b1f">
+      <FormCategory>UserForm</FormCategory>
+    </None>
+    <None Include="Setup4.b1f">
+      <FormCategory>UserForm</FormCategory>
+    </None>
+    <None Include="Setup3.b1f">
+      <FormCategory>UserForm</FormCategory>
+    </None>
+    <None Include="Setup2 .b1f">
+      <FormCategory>UserForm</FormCategory>
+    </None>
+    <None Include="Setup1.b1f">
+      <FormCategory>UserForm</FormCategory>
+    </None>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>
