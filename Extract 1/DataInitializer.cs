@@ -1454,11 +1454,27 @@ namespace Extract_1
             UserObjectsMD oUserObjectMD = null;
             try
             {
-                ShowMessage("📦 Creating UDO configuration...", false);
-                AddDelay(3000); // Important delay before UDO creation
+                ShowMessage("Verifying tables before UDO creation...", false);
+
+                // CRITICAL: Verify both tables exist before attempting UDO creation
+                if (!VerifyTableExists(HEADER_TABLE))
+                {
+                    ShowError($"Header table @{HEADER_TABLE} not found! Cannot create UDO.");
+                    return false;
+                }
+
+                if (!VerifyTableExists(LINES_TABLE))
+                {
+                    ShowError($"Lines table @{LINES_TABLE} not found! Cannot create UDO.");
+                    return false;
+                }
+
+                ShowMessage("✅ Both tables verified. Creating UDO...", false);
+                AddDelay(2000); // Delay for cloud metadata sync
 
                 oUserObjectMD = (UserObjectsMD)Program.company.GetBusinessObject(BoObjectTypes.oUserObjectsMD);
 
+                // Check if UDO already exists
                 if (oUserObjectMD.GetByKey(UDO_CODE))
                 {
                     ShowMessage($"ℹ️ UDO '{UDO_CODE}' already exists.", false);
@@ -1485,14 +1501,15 @@ namespace Extract_1
                 oUserObjectMD.FindColumns.ColumnAlias = "U_ContractCode";
                 oUserObjectMD.FindColumns.ColumnDescription = "Contract Code";
 
-                // Add child table
+                // FIXED: Properly set child table without calling Add()
+                // The Add() method is only needed when adding multiple child tables
                 oUserObjectMD.ChildTables.TableName = LINES_TABLE;
 
                 int result = oUserObjectMD.Add();
                 if (result != 0)
                 {
                     LogError($"creating UDO '{UDO_CODE}'");
-                    ShowError($"SAP Error: Failed to create UDO. Check table permissions and existence.");
+                    ShowError($"❌ SAP Error: Failed to create UDO. Check table permissions and existence.");
                     return false;
                 }
 
@@ -1501,13 +1518,44 @@ namespace Extract_1
             }
             catch (Exception ex)
             {
-                ShowError($"💥 UDO creation error: {ex.Message}");
+                ShowError($"❌ Error creating UDO '{UDO_CODE}' (SAP Error -10): {ex.Message}");
                 LogException(ex);
                 return false;
             }
             finally
             {
                 Release(oUserObjectMD);
+            }
+        }
+
+        // Helper method to verify table exists in database
+        private static bool VerifyTableExists(string tableName)
+        {
+            UserTablesMD uTable = null;
+            try
+            {
+                uTable = (UserTablesMD)Program.company.GetBusinessObject(BoObjectTypes.oUserTables);
+                bool exists = uTable.GetByKey(tableName);
+
+                if (exists)
+                {
+                    ShowMessage($"✅ Table @{tableName} verified", false);
+                }
+                else
+                {
+                    ShowError($"❌ Table @{tableName} not found in database");
+                }
+
+                return exists;
+            }
+            catch (Exception ex)
+            {
+                ShowError($"Error verifying table @{tableName}: {ex.Message}");
+                return false;
+            }
+            finally
+            {
+                Release(uTable);
             }
         }
         #endregion

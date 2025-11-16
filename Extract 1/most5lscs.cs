@@ -820,83 +820,39 @@ namespace Extract_1
         }
 
         // ---------------- Create UDO ----------------
-        //private static bool CreateUDO()
-        //{
-        //    UserObjectsMD oUserObjectMD = null;
-        //    try
-        //    {
-        //        AddDelay(1000);
-
-        //        oUserObjectMD = (UserObjectsMD)Program.company.GetBusinessObject(BoObjectTypes.oUserObjectsMD);
-
-        //        if (oUserObjectMD.GetByKey(UDO_CODE))
-        //        {
-        //            ShowMessage($"UDO {UDO_CODE} already exists.", false);
-        //            return true;
-        //        }
-
-        //        oUserObjectMD.Code = UDO_CODE;
-        //        oUserObjectMD.Name = UDO_NAME;
-        //        oUserObjectMD.TableName = HEADER_TABLE;
-        //        oUserObjectMD.ObjectType = BoUDOObjType.boud_Document;
-
-        //        oUserObjectMD.CanCreateDefaultForm = BoYesNoEnum.tNO;
-        //        oUserObjectMD.CanCancel = BoYesNoEnum.tYES;
-        //        oUserObjectMD.CanClose = BoYesNoEnum.tYES;
-        //        oUserObjectMD.CanDelete = BoYesNoEnum.tYES;
-        //        oUserObjectMD.CanFind = BoYesNoEnum.tYES;
-        //        oUserObjectMD.CanLog = BoYesNoEnum.tNO;
-        //        oUserObjectMD.CanYearTransfer = BoYesNoEnum.tNO;
-        //        oUserObjectMD.ManageSeries = BoYesNoEnum.tNO;
-
-        //        oUserObjectMD.ChildTables.TableName = LINES_TABLE;
-        //        oUserObjectMD.ChildTables.Add();
-
-        //        int result = oUserObjectMD.Add();
-
-        //        if (result != 0)
-        //        {
-        //            LogError($"creating UDO {UDO_CODE}");
-        //            return false;
-        //        }
-
-        //        ShowMessage($"✅ UDO {UDO_CODE} created successfully!", false);
-        //        return true;
-        //    }
-        //    catch (System.Exception ex)
-        //    {
-        //        ShowError($"UDO creation error: {ex.Message}");
-        //        LogException(ex);
-        //        return false;
-        //    }
-        //    finally
-        //    {
-        //        Release(oUserObjectMD);
-        //    }
-        //}
         private static bool CreateUDO()
         {
             UserObjectsMD oUserObjectMD = null;
             try
             {
-                // Wait longer to ensure tables are committed
-                AddDelay(3000);
+                ShowMessage("Verifying tables before UDO creation...", false);
+
+                // CRITICAL: Verify both tables exist before attempting UDO creation
+                if (!VerifyTableExists(HEADER_TABLE))
+                {
+                    ShowError($"Header table @{HEADER_TABLE} not found! Cannot create UDO.");
+                    return false;
+                }
+
+                if (!VerifyTableExists(LINES_TABLE))
+                {
+                    ShowError($"Lines table @{LINES_TABLE} not found! Cannot create UDO.");
+                    return false;
+                }
+
+                ShowMessage("✅ Both tables verified. Creating UDO...", false);
+                AddDelay(2000); // Delay for cloud metadata sync
+
                 oUserObjectMD = (UserObjectsMD)Program.company.GetBusinessObject(BoObjectTypes.oUserObjectsMD);
-                // Verify both tables exist in database
+
+                // Check if UDO already exists
                 if (oUserObjectMD.GetByKey(UDO_CODE))
                 {
                     ShowMessage($"UDO {UDO_CODE} already exists.", false);
                     return true;
                 }
 
-                oUserObjectMD = (UserObjectsMD)Program.company.GetBusinessObject(BoObjectTypes.oUserObjectsMD);
-
-                if (oUserObjectMD.GetByKey(UDO_CODE))
-                {
-                    ShowMessage($"UDO {UDO_CODE} already exists.", false);
-                    return true;
-                }
-
+                // If we get here, UDO doesn't exist - create it
                 oUserObjectMD.Code = UDO_CODE;
                 oUserObjectMD.Name = UDO_NAME;
                 oUserObjectMD.TableName = HEADER_TABLE;
@@ -911,15 +867,16 @@ namespace Extract_1
                 oUserObjectMD.CanYearTransfer = BoYesNoEnum.tNO;
                 oUserObjectMD.ManageSeries = BoYesNoEnum.tYES;
 
-                // Add child table
+                // FIXED: Properly set child table without calling Add()
+                // The Add() method is only needed when adding multiple child tables
                 oUserObjectMD.ChildTables.TableName = LINES_TABLE;
-                oUserObjectMD.ChildTables.Add();
 
                 int result = oUserObjectMD.Add();
 
                 if (result != 0)
                 {
                     LogError($"creating UDO {UDO_CODE}");
+                    ShowError("❌ ❌ UDO creation failed!");
                     return false;
                 }
 
@@ -928,13 +885,44 @@ namespace Extract_1
             }
             catch (System.Exception ex)
             {
-                ShowError($"UDO creation error: {ex.Message}");
+                ShowError($"❌ Error creating UDO '{UDO_CODE}' (SAP Error -10): {ex.Message}");
                 LogException(ex);
                 return false;
             }
             finally
             {
                 Release(oUserObjectMD);
+            }
+        }
+
+        // Helper method to verify table exists in database
+        private static bool VerifyTableExists(string tableName)
+        {
+            UserTablesMD uTable = null;
+            try
+            {
+                uTable = (UserTablesMD)Program.company.GetBusinessObject(BoObjectTypes.oUserTables);
+                bool exists = uTable.GetByKey(tableName);
+
+                if (exists)
+                {
+                    ShowMessage($"✅ Table @{tableName} verified", false);
+                }
+                else
+                {
+                    ShowError($"❌ Table @{tableName} not found in database");
+                }
+
+                return exists;
+            }
+            catch (System.Exception ex)
+            {
+                ShowError($"Error verifying table @{tableName}: {ex.Message}");
+                return false;
+            }
+            finally
+            {
+                Release(uTable);
             }
         }
 
