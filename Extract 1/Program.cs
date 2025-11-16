@@ -293,6 +293,13 @@ namespace Extract_1
                         // Reinitialize company object
                         company = (SAPbobsCOM.Company)Application.SBO_Application.Company.GetDICompany();
                         LogMessage($"New company: {company?.CompanyName}");
+
+                        // Reinitialize data structures (tables, UDOs) for the new database
+                        if (!InitializeDataStructures())
+                        {
+                            LogError("Failed to initialize data structures after company change");
+                            ShowWarning("Some data structures failed to initialize. Check log file for details.");
+                        }
                         break;
 
                     case SAPbouiCOM.BoAppEventTypes.aet_FontChanged:

@@ -913,7 +913,6 @@ namespace Extract_1
 
                 // Add child table
                 oUserObjectMD.ChildTables.TableName = LINES_TABLE;
-                oUserObjectMD.ChildTables.Add();
 
                 int result = oUserObjectMD.Add();
 
@@ -952,6 +951,13 @@ namespace Extract_1
                     // Small delay before each field
                     if (i > 0) AddDelay(100);
 
+                    // Check if field already exists
+                    if (FieldExists(tableName, fields[i, 0]))
+                    {
+                        ShowMessage($"Field U_{fields[i, 0]} already exists in {tableName}", false);
+                        continue;
+                    }
+
                     uField = (UserFieldsMD)Program.company.GetBusinessObject(BoObjectTypes.oUserFields);
                     uField.TableName = tableName;
                     uField.Name = fields[i, 0];
@@ -986,8 +992,18 @@ namespace Extract_1
                     int result = uField.Add();
                     if (result != 0)
                     {
-                        LogError($"adding UDF {fields[i, 0]} to {tableName}");
-                        return false;
+                        Program.company.GetLastError(out int errCode, out string errMsg);
+                        // Check if error is "already exists"
+                        if (errMsg.Contains("already exists") || errMsg.Contains("duplicate"))
+                        {
+                            ShowMessage($"Field U_{fields[i, 0]} already exists (ignored)", false);
+                            continue;
+                        }
+                        else
+                        {
+                            LogError($"adding UDF {fields[i, 0]} to {tableName}");
+                            return false;
+                        }
                     }
 
                     // Immediately release after successful add
@@ -1010,6 +1026,33 @@ namespace Extract_1
                 }
             }
             return true;
+        }
+
+        // Check if field exists in table
+        private static bool FieldExists(string tableName, string fieldName)
+        {
+            Recordset rs = null;
+            try
+            {
+                rs = (Recordset)Program.company.GetBusinessObject(BoObjectTypes.BoRecordset);
+                string query = $"SELECT COUNT(*) FROM CUFD WHERE \"TableID\" = '{tableName}' AND \"AliasID\" = '{fieldName}'";
+                rs.DoQuery(query);
+
+                if (!rs.EoF)
+                {
+                    int count = System.Convert.ToInt32(rs.Fields.Item(0).Value);
+                    return count > 0;
+                }
+                return false;
+            }
+            catch
+            {
+                return false;
+            }
+            finally
+            {
+                Release(rs);
+            }
         }
 
         // ---------------- Utility Methods ----------------

@@ -125,25 +125,32 @@ namespace Extract_1
                     {
                         case "Extract_1.Form1":
                             new Form1().Show();
+                            BubbleEvent = false;
                             break;
                         case "Extract_1.Form3":
                             new Form3().Show();
+                            BubbleEvent = false;
                             break;
 
                         case "Extract_1.Form5":
                             new Form5().Show();
+                            BubbleEvent = false;
                             break;
                         case "Extract_1.Setup1":
                             new Form6().Show();
+                            BubbleEvent = false;
                             break;
                         case "Extract_1.Setup2":
                             new Form7().Show();
+                            BubbleEvent = false;
                             break;
                         case "Extract_1.Setup3":
                             new Form8().Show();
+                            BubbleEvent = false;
                             break;
                         case "Extract_1.Setup4":
                             new Form9().Show();
+                            BubbleEvent = false;
                             break;
                     }
                 }

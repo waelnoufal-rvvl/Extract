@@ -1564,11 +1564,17 @@ namespace Extract_1
             UserFieldsMD uField = null;
             try
             {
+                // Check if field already exists
+                if (FieldExists(tableName, fieldName))
+                {
+                    ShowMessage($"ℹ️ Field 'U_{fieldName}' already exists in {tableName}", false);
+                    return true;
+                }
+
                 uField = (UserFieldsMD)Program.company.GetBusinessObject(BoObjectTypes.oUserFields);
 
-                // ✅ CORRECTED: Check if field already exists - we need to set properties first then check
                 uField.TableName = tableName;
-                uField.Name = "U_" + fieldName;
+                uField.Name = fieldName;
 
                 // Try to add the field directly, if it fails with specific error, it might already exist
                 try
@@ -1636,6 +1642,34 @@ namespace Extract_1
             finally
             {
                 Release(uField);
+            }
+        }
+        #endregion
+
+        #region Field Existence Check
+        private static bool FieldExists(string tableName, string fieldName)
+        {
+            Recordset rs = null;
+            try
+            {
+                rs = (Recordset)Program.company.GetBusinessObject(BoObjectTypes.BoRecordset);
+                string query = $"SELECT COUNT(*) FROM CUFD WHERE \"TableID\" = '{tableName}' AND \"AliasID\" = '{fieldName}'";
+                rs.DoQuery(query);
+
+                if (!rs.EoF)
+                {
+                    int count = Convert.ToInt32(rs.Fields.Item(0).Value);
+                    return count > 0;
+                }
+                return false;
+            }
+            catch
+            {
+                return false;
+            }
+            finally
+            {
+                Release(rs);
             }
         }
         #endregion

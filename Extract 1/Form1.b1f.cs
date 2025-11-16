@@ -1200,6 +1200,9 @@ namespace Extract_1
             {
                 Form oForm = (Form)this.UIAPIRawForm;
 
+                // Initialize all controls first
+                InitializeControls();
+
                 // Set auto-managed attributes
                 SetAutoManagedAttributes();
 
@@ -1906,7 +1909,6 @@ namespace Extract_1
         private ComboBox ComboBox4;
         private Folder Folder1;
         private Folder Folder2;
-        private UserDataSource dsDate;
         #endregion
 
         #region Additional Event Handlers (if needed)
@@ -1999,7 +2001,7 @@ namespace Extract_1
 
         private StaticText StaticText23;
 
-        public void OnInitializeFormEvents()
+        public override void OnInitializeFormEvents()
         {
 
         }

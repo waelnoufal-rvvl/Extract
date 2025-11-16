@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<AddOnRegData xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" SlientInstallation="No" SlientUpgrade="No" Partnernmsp="PAYMENTC" SchemaVersion="3.0" Type="" MultipleVersion="false" OnDemand="" OnPremise="" ExtName="PAYMENTC" ExtVersion="2.50" Contdata="" Partner="Revival" DBType="HANA" ClientType="A">
+<AddOnRegData xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" SlientInstallation="No" SlientUpgrade="No" Partnernmsp="PAYMENTC" SchemaVersion="3.0" Type="" MultipleVersion="false" OnDemand="" OnPremise="" ExtName="PAYMENTC" ExtVersion="2.52" Contdata="" Partner="Revival" DBType="HANA" ClientType="W">
   <Validity>
     <SBOCompatibility>
       <Version From="10.00.240" To="10.00.240" />
@@ -11,21 +11,24 @@
     </Repository>
     <Deployment>
       <Properties>
-        <Property Name="PAYMENTC" Value="2.50" Configurable="true" />
+        <Property Name="PAYMENTC" Value="2.52" Configurable="true" />
       </Properties>
     </Deployment>
     <Assignment>
       <Properties>
-        <Property Name="PAYMENTC" Value="2.50" Configurable="true" />
+        <Property Name="PAYMENTC" Value="2.52" Configurable="true" />
       </Properties>
     </Assignment>
   </Configuration>
   <Addons>
     <Addon Name="" Group="" ForceFlag="" Visible="" AutoAssign="" SelfUpgrd="">
-      <x86 AddonExe="D:\Extract-v2.1-v1-master\Extract 1\bin\Debug\Extract 1.exe" AddonSig="">
+      <x86 AddonExe="C:\MyProjects\Revival\Extract\Extract 1\bin\x64\Debug\Extract 1.exe" AddonSig="">
         <Installation>
           <Files>
             <File FileName="Antlr3.Runtime.dll">
+              <Actions />
+            </File>
+            <File FileName="ContractAddon_20251116.log">
               <Actions />
             </File>
             <File FileName="ConverterLib_x64.dll">
@@ -54,6 +57,9 @@
         <Uninstallation>
           <Files>
             <File FileName="Antlr3.Runtime.dll">
+              <Actions />
+            </File>
+            <File FileName="ContractAddon_20251116.log">
               <Actions />
             </File>
             <File FileName="ConverterLib_x64.dll">
@@ -80,10 +86,13 @@
           </Files>
         </Uninstallation>
       </x86>
-      <x64 AddonExe="D:\Extract-v2.1-v1-master\Extract 1\bin\x64\Debug\Extract 1.exe" AddonSig="">
+      <x64 AddonExe="C:\MyProjects\Revival\Extract\Extract 1\bin\x64\Debug\Extract 1.exe" AddonSig="">
         <Installation>
           <Files>
             <File FileName="Antlr3.Runtime.dll">
+              <Actions />
+            </File>
+            <File FileName="ContractAddon_20251116.log">
               <Actions />
             </File>
             <File FileName="ConverterLib_x64.dll">
@@ -104,7 +113,7 @@
             <File FileName="SAPBusinessOneSDK.dll">
               <Actions />
             </File>
-            <File FileName="SAPHandler - Copy.dll">
+            <File FileName="SAPHandler.dll">
               <Actions />
             </File>
           </Files>
@@ -114,6 +123,9 @@
             <File FileName="Antlr3.Runtime.dll">
               <Actions />
             </File>
+            <File FileName="ContractAddon_20251116.log">
+              <Actions />
+            </File>
             <File FileName="ConverterLib_x64.dll">
               <Actions />
             </File>
@@ -132,7 +144,7 @@
             <File FileName="SAPBusinessOneSDK.dll">
               <Actions />
             </File>
-            <File FileName="SAPHandler - Copy.dll">
+            <File FileName="SAPHandler.dll">
               <Actions />
             </File>
           </Files>

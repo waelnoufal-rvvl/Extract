@@ -56,17 +56,17 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="Antlr3.Runtime">
-      <HintPath>..\bin\x64\Debug\Antlr3.Runtime.dll</HintPath>
+      <HintPath>References\Antlr3.Runtime.dll</HintPath>
     </Reference>
     <Reference Include="ConverterLib_x64">
-      <HintPath>..\bin\x64\Debug\ConverterLib_x64.dll</HintPath>
+      <HintPath>References\ConverterLib_x64.dll</HintPath>
     </Reference>
     <Reference Include="SAPBusinessOneSDK, Version=1.1.0.1, Culture=neutral, PublicKeyToken=c7c3cb60e45d119f, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>bin\Debug\SAPBusinessOneSDK.dll</HintPath>
     </Reference>
-    <Reference Include="SAPHandler - Copy">
-      <HintPath>..\bin\x64\Debug\SAPHandler - Copy.dll</HintPath>
+    <Reference Include="SAPHandler">
+      <HintPath>References\SAPHandler.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
@@ -92,9 +92,9 @@
       <DependentUpon>Setup1.b1f</DependentUpon>
     </Compile>
     <Compile Include="setuptables.cs" />
-    <None Include="Form1.b1f">
+    <EmbeddedResource Include="Form1.b1f">
       <FormCategory>UserForm</FormCategory>
-    </None>
+    </EmbeddedResource>
     <Compile Include="DataInitializer.cs" />
     <Compile Include="extractor.cs" />
     <Compile Include="Form1.b1f.cs">
@@ -114,27 +114,27 @@
     <Compile Include="Program.cs" />
     <Compile Include="Menu.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <None Include="Form3.b1f">
+    <EmbeddedResource Include="Form3.b1f">
       <FormCategory>UserForm</FormCategory>
-    </None>
-    <None Include="Form4.b1f">
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form4.b1f">
       <FormCategory>UserForm</FormCategory>
-    </None>
-    <None Include="Form5.b1f">
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form5.b1f">
       <FormCategory>UserForm</FormCategory>
-    </None>
-    <None Include="Setup4.b1f">
+    </EmbeddedResource>
+    <EmbeddedResource Include="Setup4.b1f">
       <FormCategory>UserForm</FormCategory>
-    </None>
-    <None Include="Setup3.b1f">
+    </EmbeddedResource>
+    <EmbeddedResource Include="Setup3.b1f">
       <FormCategory>UserForm</FormCategory>
-    </None>
-    <None Include="Setup2 .b1f">
+    </EmbeddedResource>
+    <EmbeddedResource Include="Setup2 .b1f">
       <FormCategory>UserForm</FormCategory>
-    </None>
-    <None Include="Setup1.b1f">
+    </EmbeddedResource>
+    <EmbeddedResource Include="Setup1.b1f">
       <FormCategory>UserForm</FormCategory>
-    </None>
+    </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
